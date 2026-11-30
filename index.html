@@ -24,6 +24,10 @@ button:hover{border-color:#ff8cc0}button.on{background:#ff8cc0;color:#1a0d16;bor
 #card .row{color:#b9a9bf;font-size:13px;margin-top:3px}
 .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;margin-top:7px}
 .scan{background:#1f4a35;color:#9df5c4}.hra{background:#1f3a5a;color:#a9d4ff}.fit{background:#4a3a1f;color:#f5d79d}
+.wk{background:#3a1f4a;color:#e6b3ff}.wo{background:#4a331f;color:#ffcf9d}.ws{background:#2a2a33;color:#b9b9c9}#kQ{margin-top:7px!important;font-style:italic;color:#d9c9df}
+#path{position:fixed;left:294px;top:92px;width:400px;max-width:46vw;max-height:72vh;overflow:auto;background:rgba(18,14,24,.95);border:1px solid #ffcf9d;border-radius:12px;padding:14px;display:none;z-index:5}
+#path h2{margin:0 0 4px;font-size:18px;color:#ffcf9d}#path h3{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#ff8cc0}#path p{margin:0 0 8px;font-size:13px;color:#b9a9bf;line-height:1.4}
+#path .it{padding:7px 8px;border-radius:8px;cursor:pointer;font-size:13.5px;line-height:1.35}#path .it:hover{background:rgba(255,140,192,.14)}#path .it b{display:block;text-transform:capitalize;color:#fff}
 #foot{position:fixed;left:294px;bottom:12px;color:#7d6f84;font-size:12px;max-width:46vw}
 #msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:18px;color:#ff8cc0;text-align:center}
 #xr{width:90px;vertical-align:middle}
@@ -34,16 +38,17 @@ button:hover{border-color:#ff8cc0}button.on{background:#ff8cc0;color:#1a0d16;bor
 <div id="systems"></div><div id="list"></div></div>
 <div id="top">
 <button id="bGlow">Glow</button><button id="bSolid">Solid</button><button id="bSpin">Spin</button><button id="bPulse">Pulse</button>
-<button id="bIso">Isolate picked</button><button id="bScan" style="display:none">Scan only</button><button id="bAll">Show all</button>
+<button id="bIso">Isolate picked</button><button id="bScan" style="display:none">Scan only</button><button id="bAll">Show all</button><button id="bPath" style="border-color:#ffcf9d;color:#ffcf9d">Research pathway</button>
 <button id="bFront">Front</button><button id="bBack">Back</button><button id="bSide">Side</button><button id="bReset">Reset</button>
 <button style="cursor:default">Skin <input id="xr" type="range" min="0" max="100" value="35"></button>
 </div>
+<div id="path"></div>
 <div id="card"><h2 id="cName"></h2><span class="badge" id="cBadge"></span><div class="row" id="cSys"></div>
-<div id="cLearn"><h3>What it is</h3><p id="kWhat"></p><h3>What it does</h3><p id="kDoes"></p><h3>How it fits the whole</h3><p id="kFits"></p><h3>Did you know</h3><p id="kFact"></p><h3>Why it matters for medicine</h3><p id="kWhy"></p></div>
+<div id="cLearn"><h3>What it is</h3><p id="kWhat"></p><h3>What it does</h3><p id="kDoes"></p><h3>How it fits the whole</h3><p id="kFits"></p><h3>Did you know</h3><p id="kFact"></p><h3>Why it matters for medicine</h3><span class="badge" id="kTag" style="margin:0 0 6px"></span><p id="kWhy"></p><p id="kQ"></p></div>
 <div class="row small" id="cSrc"></div><div class="row small" id="cStat"></div></div>
 <div id="foot">Drag to turn. Wheel to zoom. Shift-drag to move. Click a part to pick it. Visual and teaching model, not medically reviewed.</div>
 <div id="msg">Loading the body...</div>
-<script src="/kb.js"></script>
+<script src="/kb.js"></script><script src="/why.js"></script>
 <script>
 const SYSCOL={skin:[1,.86,.78],muscular:[.95,.4,.5],respiratory:[.3,.8,1],digestive:[1,.6,.2],urinary:[1,.95,.4],genital:[1,.4,.75],lymphoid:[.35,1,.5],endocrine:[.95,.35,1],nervous_central:[.7,.4,1],nervous_peripheral:[1,.82,.25],sense_organs:[.3,.95,.95],skeletal:[.85,.92,1],cardiovascular:[1,.12,.2],other:[.7,.7,.7]};
 const ORDER=['skin','skeletal','muscular','endocrine','genital','lymphoid','urinary','digestive','respiratory','sense_organs','nervous_central','cardiovascular','nervous_peripheral'];
@@ -133,7 +138,7 @@ gl.bindFramebuffer(gl.FRAMEBUFFER,null);return null}
 function select(name,fly){S.select=name&&byName[name]?name:null;const p=S.select&&byName[S.select];
 if(p){$('card').style.display='block';$('cName').textContent=pretty(p);$('cSys').textContent='System: '+p.system.replace(/_/g,' ')+(p.partOf?'  ·  Part of the '+p.partOf:'');$('cSrc').textContent='Source: '+p.source;$('cStat').textContent='Status: '+p.status;
 const b=$('cBadge'),L={scan_derived:['From the CT scan','scan'],hra_reviewed:['Expert-reviewed model (Human Reference Atlas)','hra'],fitted_reference:['Fitted reference (approximate)','fit']}[p.layer]||['','fit'];b.textContent=L[0];b.className='badge '+L[1];
-const k=(typeof kbFor==='function')?kbFor(p.organ||p.structure):null;$('cLearn').style.display=k?'block':'none';if(k){$('kWhat').textContent=k.what;$('kDoes').textContent=k.does;$('kFits').textContent=k.fits;$('kFact').textContent=k.fact;$('kWhy').textContent=whyFor(p.system)}
+const k=(typeof kbFor==='function')?kbFor(p.organ||p.structure):null;$('cLearn').style.display=k?'block':'none';if(k){$('kWhat').textContent=k.what;$('kDoes').textContent=k.does;$('kFits').textContent=k.fits;$('kFact').textContent=k.fact;const w=whyX(p),wt=WHY_TAG[w.k];$('kWhy').textContent=w.t;$('kQ').textContent=w.q?'A question worth studying: '+w.q:'';$('kTag').textContent=wt[0];$('kTag').className='badge '+wt[1]}
 $('card').scrollTop=0;
 if(fly&&!p.shell){S.target=p.center.slice();S.dist=Math.max(.35,Math.min(2.7,p.size*2.4))}}else{$('card').style.display='none';if(S.isolate){S.isolate=false}}
 buildList();ui();sendReport()}
@@ -170,4 +175,13 @@ setInterval(()=>{fps=frames;frames=0},1000);
 
 // the info card can be dragged by its title
 {const c=$('card'),h=$('cName');h.style.cursor='move';h.title='Drag to move this card';let d=null;h.onpointerdown=e=>{const r=c.getBoundingClientRect();d={x:e.clientX-r.left,y:e.clientY-r.top};h.setPointerCapture(e.pointerId);e.preventDefault()};h.onpointermove=e=>{if(!d)return;c.style.left=Math.max(0,Math.min(innerWidth-80,e.clientX-d.x))+'px';c.style.top=Math.max(0,Math.min(innerHeight-60,e.clientY-d.y))+'px';c.style.right='auto';c.style.bottom='auto'};h.onpointerup=()=>{d=null}}
+
+// ---- Research pathway: every structure with its open question, thin-research areas first
+function buildPath(){const el=$('path');el.innerHTML='';const seen=new Set(),groups={open:[],known:[]};
+for(const key in WHYX){const w=WHYX[key];if(seen.has(w))continue;const p=parts.find(q=>whyX(q).key===key||WHYX[whyX(q).key]===w);if(!p)continue;seen.add(w);groups[w.k].push([key,w,p])}
+const h=document.createElement('div');h.innerHTML='<h2>Research pathway</h2><p>Where the research is thin, a project can begin. Each line is a question we could not find a settled answer to. Click one to see the structure.</p>';el.appendChild(h);
+for(const [k,title] of [['open','Open questions: little or no research found'],['known','Known differences, with questions still open']]){const hh=document.createElement('h3');hh.textContent=title+' ('+groups[k].length+')';el.appendChild(hh);
+for(const [key,w,p] of groups[k]){const d=document.createElement('div');d.className='it';const b=document.createElement('b');b.textContent=key.replace(/_/g,' ').replace(/^vertebrae C$/,'neck vertebrae').replace(/^vertebrae T$/,'chest vertebrae').replace(/^vertebrae L$/,'lower-back vertebrae');d.appendChild(b);d.appendChild(document.createTextNode(w.q));d.onclick=()=>select(p.name,true);el.appendChild(d)}}
+const f=document.createElement('p');f.style.marginTop='12px';f.textContent='Educational notes from published research. Not medically reviewed. Corrections and sources welcome.';el.appendChild(f)}
+$('bPath').onclick=()=>{const el=$('path');if(el.style.display==='block'){el.style.display='none'}else{buildPath();el.style.display='block'}};
 </script><script src="/film.js"></script><script src="/vr.js"></script></body></html>

@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PORT = int(os.environ.get('EVERYBODY_PORT', '47710'))
 FILES = {'/': ('index.html', 'text/html; charset=utf-8'), '/index.html': ('index.html', 'text/html; charset=utf-8'),
          '/kb.js': ('kb.js', 'text/javascript; charset=utf-8'),
+        '/why.js': ('why.js', 'text/javascript; charset=utf-8'),
          '/film.js': ('film.js', 'text/javascript; charset=utf-8'),
          '/vr.js': ('vr.js', 'text/javascript; charset=utf-8'),
          '/model.glb': (os.path.join('model', 'every_body_female_v0.2.glb'), 'model/gltf-binary'),

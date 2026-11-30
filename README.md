@@ -9,7 +9,8 @@ Version 0.2, 2026-11-29. Solara Frequency Foundation, St. Louis.
 - A 3D female body you can turn, open up and click through in a web browser.
 - 550 separate, clickable structures of one real body: the female donor of the Visible Human Project.
 - A learning card for every structure: what it is, what it does, how it fits the whole, a did-you-know, and why it matters for medicine.
-- No outside libraries. One HTML file, three small scripts, one model file, and a tiny Python server.
+- A **Research pathway**: every structure carries one question we could not find a settled answer to. Where we found little or no research on how a structure differs in female bodies, the card says so plainly. Those are places a research project could begin.
+- No outside libraries. One HTML file, four small scripts, one model file, and a tiny Python server.
 
 ## Run it
 
@@ -40,6 +41,7 @@ Both layers are the same person, so they fit together. We checked: where both ex
 |---|---|
 | `index.html` | The exhibit (WebGL2) |
 | `kb.js` | Learning-card text |
+| `why.js` | Why each structure matters for medicine: one entry per structure, tagged *documented difference* or *open question*, each with a question worth studying |
 | `server.py` | Local server and command channel (`POST /state`, `GET /report`) |
 | `vr.js` | First, untested WebXR mode |
 | `film.js`, `encode_with_blender.py` | Scripted video capture |
@@ -51,6 +53,15 @@ Both layers are the same person, so they fit together. We checked: where both ex
 
 - Code: MIT (`LICENSE`).
 - Model and card text: CC BY 4.0 (`LICENSE-MODEL.md`), with the credit lines given there.
+
+## The research pathway
+
+Medicine has studied female bodies less. Until 1993, U.S. federally funded clinical research was not required to include female participants. This exhibit tries to show that gap one structure at a time, without exaggerating it.
+
+- 65 entries so far in `why.js`, covering all 550 structures (parts of one organ share that organ's entry for now).
+- Each entry is tagged. **Documented difference** means published research describes it. **Open question** means we looked and did not find solid research, which may mean the difference is small or that nobody has looked.
+- These are educational notes, not medical advice, and no clinician has reviewed them yet. Most entries do not carry a citation yet. Adding a source to each one is the next job, and corrections are welcome.
+- Run `node tools/check_why.js . model/manifest.csv` to see coverage.
 
 ## Help wanted
 

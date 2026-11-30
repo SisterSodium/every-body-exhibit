@@ -18,7 +18,7 @@ window.film = async function (o) {
   function at(t) {
     const ov = {}; S.select = null; S.pitch = .05; S.xray = .35; S.scanOnly = true; S.isolate = false;   // re-set every frame so a mouse drag in the window cannot disturb the take
     if (t < 5) { S.mode = 'glow'; sys(BODY); S.yaw = PI - .7 + t * .2; S.dist = 3; S.target = off(HOME, S.yaw, 3, -.2); ov.title = band(t, .4, 5) }
-    else if (t < 13) { S.mode = 'glow'; sys(BODY); S.yaw = PI + .3 + (t - 5) / 8 * 2 * PI; S.dist = 3; S.target = l3(off(HOME, S.yaw, 3, -.2), HOME, ease((t - 5) / 1.5)); ov.cap = ['100 structures rebuilt from a real CT scan, each one its own object', band(t, 5, 13)] }
+    else if (t < 13) { S.mode = 'glow'; sys(BODY); S.yaw = PI + .3 + (t - 5) / 8 * 2 * PI; S.dist = 3; S.target = l3(off(HOME, S.yaw, 3, -.2), HOME, ease((t - 5) / 1.5)); ov.cap = ['Hundreds of structures from one real body, each one its own object', band(t, 5, 13)] }
     else if (t < 21) { S.mode = 'solid'; S.yaw = PI + .3 - ease((t - 13) / 8) * .6; S.dist = 3; S.target = HOME;
       sys(['skin', 'skeletal'].concat(t >= 15 ? ['cardiovascular'] : [], t >= 17 ? ['respiratory', 'digestive', 'urinary', 'lymphoid'] : [], t >= 19 ? ['muscular', 'nervous_central'] : []));
       ov.cap = ['Body systems switch on and off', band(t, 13, 21)] }
@@ -56,7 +56,7 @@ window.film = async function (o) {
       g.globalAlpha = 1 }
     if (ov.end) { g.globalAlpha = ov.end; g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = F(66, 600); g.fillText('This is the first body in the exhibit.', W / 2, 300);
       g.font = F(38); g.fillStyle = '#efe6ee'; g.fillText('We are building interactive 3D anatomy for the bodies', W / 2, 410); g.fillText('medicine has underrepresented, starting with the female body.', W / 2, 464);
-      g.fillText('No anatomist has reviewed it yet. We would love your eyes on it.', W / 2, 570);
+      g.fillText('No anatomist has reviewed our assembly yet. We would love your eyes on it.', W / 2, 570);
       g.fillStyle = '#ff8cc0'; g.font = F(36, 600); g.fillText('Sarah Runge  ·  Solara Frequency Foundation  ·  St. Louis', W / 2, 720);
       g.fillStyle = '#efe6ee'; g.font = F(30); g.fillText('sistersodium@solarafrequencyfoundation.com', W / 2, 776);
       g.fillStyle = '#9a8aa0'; g.font = F(21); g.fillText('CT data: Visible Human Project, courtesy of the U.S. National Library of Medicine.  Organs: Human Reference Atlas, HuBMAP, CC BY 4.0.', W / 2, 980);
