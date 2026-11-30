@@ -65,7 +65,7 @@ window.film = async function (o) {
   }
   const list = (o && o.only) || Array.from({ length: DUR * FPS }, (_, i) => i);
   for (const i of list) { const t = i / FPS, ov = at(t); draw(t, false); g.drawImage(cv, 0, 0); overlay(ov);
-    const blob = await new Promise(r => oc.toBlob(r, 'image/jpeg', .92)); await fetch('/frame?take=' + take + '&i=' + i, { method: 'POST', body: blob }) }
-  await fetch('/frame?take=' + take + 'done&i=' + list.length, { method: 'POST', body: new Blob(['done']) });
+    const blob = await new Promise(r => oc.toBlob(r, 'image/jpeg', .92)); await fetch('frame?take=' + take + '&i=' + i, { method: 'POST', body: blob }) }
+  await fetch('frame?take=' + take + 'done&i=' + list.length, { method: 'POST', body: new Blob(['done']) });
   location.reload();
 };

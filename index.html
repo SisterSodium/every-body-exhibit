@@ -48,7 +48,7 @@ button:hover{border-color:#ff8cc0}button.on{background:#ff8cc0;color:#1a0d16;bor
 <div class="row small" id="cSrc"></div><div class="row small" id="cStat"></div></div>
 <div id="foot">Drag to turn. Wheel to zoom. Shift-drag to move. Click a part to pick it. Visual and teaching model, not medically reviewed.</div>
 <div id="msg">Loading the body...</div>
-<script src="/kb.js"></script><script src="/why.js"></script>
+<script src="kb.js"></script><script src="why.js"></script>
 <script>
 const SYSCOL={skin:[1,.86,.78],muscular:[.95,.4,.5],respiratory:[.3,.8,1],digestive:[1,.6,.2],urinary:[1,.95,.4],genital:[1,.4,.75],lymphoid:[.35,1,.5],endocrine:[.95,.35,1],nervous_central:[.7,.4,1],nervous_peripheral:[1,.82,.25],sense_organs:[.3,.95,.95],skeletal:[.85,.92,1],cardiovascular:[1,.12,.2],other:[.7,.7,.7]};
 const ORDER=['skin','skeletal','muscular','endocrine','genital','lymphoid','urinary','digestive','respiratory','sense_organs','nervous_central','cardiovascular','nervous_peripheral'];
@@ -79,7 +79,7 @@ function initGL(){gl=cv.getContext('webgl2',{antialias:true,preserveDrawingBuffe
 prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
 if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));
 for(const u of['uVP','uC','uS','uCol','uEye','uA','uB','uMode'])U[u]=gl.getUniformLocation(prog,u)}
-async function loadModel(){const buf=await(await fetch('/model.glb')).arrayBuffer(),dv=new DataView(buf),jl=dv.getUint32(12,true);
+async function loadModel(){const buf=await(await fetch('model/every_body_female_v0.4.glb')).arrayBuffer(),dv=new DataView(buf),jl=dv.getUint32(12,true);
 const js=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jl))),bin=20+jl+8;
 const TY={5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array},NC={SCALAR:1,VEC3:3};
 const acc=i=>{const a=js.accessors[i],bv=js.bufferViews[a.bufferView],T=TY[a.componentType],off=bin+(bv.byteOffset||0)+(a.byteOffset||0);return{arr:new T(buf.slice(off,off+a.count*NC[a.type]*T.BYTES_PER_ELEMENT)),a}};
@@ -124,7 +124,7 @@ if(sel&&byName[sel]&&visible(byName[sel])){const p=byName[sel],k=.5+.5*Math.sin(
 if(S.mode==='solid'&&!p.shell){gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);drawPart(p,1,1,pale?.86+.14*k:1.25+.3*k,scl(p))}
 gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
 const a=(p.shell?.35:1)*(pale?(S.mode==='solid'?0:.1):1);drawPart(p,0,a,2.2+1.6*k,scl(p));drawPart(p,0,a*.6,1.6+1.2*k,scl(p)*(1+.012+.01*k))}
-frames++;if(shotWanted!==null&&--shotWanted.wait<=0){const r=shotWanted.rev;shotWanted=null;fetch('/shot',{method:'POST',body:JSON.stringify({rev:r,png:cv.toDataURL('image/png')})}).then(()=>sendReport())}}
+frames++;if(shotWanted!==null&&--shotWanted.wait<=0){const r=shotWanted.rev;shotWanted=null;fetch('shot',{method:'POST',body:JSON.stringify({rev:r,png:cv.toDataURL('image/png')})}).then(()=>sendReport())}}
 // ---------- picking
 function pick(x,y){const w=cv.width,h=cv.height;if(pw!==w||ph!==h){pw=w;ph=h;pickFB=gl.createFramebuffer();pickTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,pickTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
 pickDepth=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,pickDepth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,pickFB);
@@ -167,11 +167,11 @@ if(typeof c.xray==='number')S.xray=Math.max(0,Math.min(1,c.xray));if(Array.isArr
 if(c.view)view(c.view);if('select'in c){const p=c.select?findPart(c.select):null;select(p?p.name:null,c.fly!==false)}if(typeof c.isolate==='boolean')S.isolate=c.isolate&&!!S.select;
 if(typeof c.zoom==='number')S.dist=Math.max(.15,Math.min(6,c.zoom));if(typeof c.yaw==='number')S.yaw=c.yaw;if(typeof c.pitch==='number')S.pitch=c.pitch;
 buildSystems();buildList();ui();if(c.shot)shotWanted={rev,wait:3};sendReport();if(c.film&&window.film)window.film(c.film)}
-function sendReport(){const vis=parts.filter(visible);fetch('/report',{method:'POST',body:JSON.stringify({loaded:true,structures:parts.length,visible:vis.length,selected:S.select,mode:S.mode,scanOnly:S.scanOnly,isolate:S.isolate,
+function sendReport(){const vis=parts.filter(visible);fetch('report',{method:'POST',body:JSON.stringify({loaded:true,structures:parts.length,visible:vis.length,selected:S.select,mode:S.mode,scanOnly:S.scanOnly,isolate:S.isolate,
 systemsOn:ORDER.filter(s=>S.sysOn[s]),fps,rev:lastRev,canvas:[cv.width,cv.height],names:parts.map(p=>p.name)})}).catch(()=>{})}
-async function poll(){try{const s=await(await fetch('/state')).json();if(lastRev===-1)lastRev=s.rev;else if(s.rev!==lastRev){lastRev=s.rev;apply(s.cmd||{},s.rev)}}catch(e){}setTimeout(poll,600)}
+let pollFails=0;async function poll(){try{const s=await(await fetch('state')).json();pollFails=0;if(lastRev===-1)lastRev=s.rev;else if(s.rev!==lastRev){lastRev=s.rev;apply(s.cmd||{},s.rev)}}catch(e){if(++pollFails>=3)return}setTimeout(poll,600)}   /* on a plain web host there is no command channel: stop asking after three misses */
 setInterval(()=>{fps=frames;frames=0},1000);
-(async()=>{try{initGL();await loadModel();buildSystems();buildList();ui();$('msg').style.display='none';requestAnimationFrame(frame);sendReport();poll()}catch(e){$('msg').textContent='Could not start: '+e.message;fetch('/report',{method:'POST',body:JSON.stringify({loaded:false,error:String(e.message)})})}})();
+(async()=>{try{initGL();await loadModel();buildSystems();buildList();ui();$('msg').style.display='none';requestAnimationFrame(frame);sendReport();poll()}catch(e){$('msg').textContent='Could not start: '+e.message;fetch('report',{method:'POST',body:JSON.stringify({loaded:false,error:String(e.message)})})}})();
 
 // the info card can be dragged by its title
 {const c=$('card'),h=$('cName');h.style.cursor='move';h.title='Drag to move this card';let d=null;h.onpointerdown=e=>{const r=c.getBoundingClientRect();d={x:e.clientX-r.left,y:e.clientY-r.top};h.setPointerCapture(e.pointerId);e.preventDefault()};h.onpointermove=e=>{if(!d)return;c.style.left=Math.max(0,Math.min(innerWidth-80,e.clientX-d.x))+'px';c.style.top=Math.max(0,Math.min(innerHeight-60,e.clientY-d.y))+'px';c.style.right='auto';c.style.bottom='auto'};h.onpointerup=()=>{d=null}}
@@ -184,4 +184,4 @@ for(const [k,title] of [['open','Open questions: little or no research found'],[
 for(const [key,w,p] of groups[k]){const d=document.createElement('div');d.className='it';const b=document.createElement('b');b.textContent=key.replace(/_/g,' ').replace(/^vertebrae C$/,'neck vertebrae').replace(/^vertebrae T$/,'chest vertebrae').replace(/^vertebrae L$/,'lower-back vertebrae');d.appendChild(b);d.appendChild(document.createTextNode(w.q));d.onclick=()=>select(p.name,true);el.appendChild(d)}}
 const f=document.createElement('p');f.style.marginTop='12px';f.textContent='Educational notes from published research. Not medically reviewed. Corrections and sources welcome.';el.appendChild(f)}
 $('bPath').onclick=()=>{const el=$('path');if(el.style.display==='block'){el.style.display='none'}else{buildPath();el.style.display='block'}};
-</script><script src="/film.js"></script><script src="/vr.js"></script></body></html>
+</script><script src="film.js"></script><script src="vr.js"></script></body></html>

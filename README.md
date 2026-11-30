@@ -4,6 +4,10 @@ Open, interactive 3D anatomy for the bodies medicine has underrepresented. The f
 
 Version 0.4, 2026-11-30. Solara Frequency Foundation, St. Louis.
 
+**Open it in a browser:** https://sistersodium.github.io/every-body-exhibit/ (the model is about 70 MB, so the first load takes a moment)
+
+**Want to help, or working on this with an AI assistant?** Start with [AGENTS.md](AGENTS.md). Where it is going: [ROADMAP.md](ROADMAP.md). What is missing: [GAPS.md](GAPS.md).
+
 ## What this is
 
 - A 3D female body you can turn, open up and click through in a web browser.
@@ -26,7 +30,7 @@ We found the cause of most faults in our own layer. The CT file's header said sl
 
 Version 0.2 had a visible fault: two sets of leg bones. The reviewed thigh, shin, calf and kneecap bones are modelled standing straight, but in the CT this body's legs angle inward and the feet point down, so the reviewed bones did not sit on the CT skeleton. In 0.3 each reviewed leg bone is rigidly fitted (moved and turned, not scaled or bent) onto the same bone in the CT. After fitting, half of each bone's surface lies within 1.0 to 1.7 mm of the CT bone. The 40 reviewed knee and leg parts move with the bone they sit on, and the feet were cut again at the fitted ankle. The right half of the reviewed pelvis is still a few millimetres off the CT and has not been refitted.
 
-## Run it
+## Run it on your own computer
 
 1. Install Python 3.10 or newer.
 2. Double-click `Start The Every Body Exhibit.bat`, or run `python server.py` and open http://127.0.0.1:47710

@@ -34,6 +34,8 @@ class H(BaseHTTPRequestHandler):
             with lock: return self._send(200, state)
         if p == '/report':
             with lock: return self._send(200, dict(report, shotRev=shot_rev[0]))
+        if p.startswith('/model/') and '..' not in p and os.path.isfile(os.path.join(HERE, 'model', os.path.basename(p))):
+            FILES[p] = (os.path.join('model', os.path.basename(p)), 'model/gltf-binary' if p.endswith('.glb') else 'text/plain; charset=utf-8')
         if p in FILES:
             fp = os.path.join(HERE, FILES[p][0])
             if not os.path.isfile(fp): return self._send(404, {'error': 'not found'})
