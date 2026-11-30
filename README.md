@@ -72,7 +72,7 @@ Both layers are the same person, so they fit together, and where both exist they
 
 ## What is missing
 
-`GAPS.md` lists what is in the model and what is not, system by system, against a 153-line checklist. Whole regions are still absent, including most muscles, the nerves, the glands in the head, and much female-specific anatomy (vagina, vulva, clitoris, uterine ligaments, breast tissue, pelvic floor). Re-run it with `python tools/gap_audit.py`.
+`GAPS.md` lists what is in the model and what is not, system by system, against a 155-line checklist. Whole regions are still absent, including most muscles, the nerves, the glands in the head, and much female-specific anatomy (vagina, vulva, clitoris, uterine ligaments, breast tissue, pelvic floor). Re-run it with `python tools/gap_audit.py`.
 
 ## The research pathway
 
