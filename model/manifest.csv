@@ -1,14 +1,14 @@
 structure,system,layer,organ,part_of,source,status,faces
 skin,skin,scan_derived,,,"Visible Human female CT (NLM), HU threshold","CT-derived, unverified",120000
-clavicula_left,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",1482
-clavicula_right,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",2404
-costal_cartilages,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",23155
+clavicula_left,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5982
+clavicula_right,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",6204
+costal_cartilages,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",25000
 foot_bones_left,skeletal,scan_derived,,,"Visible Human female CT (NLM), HU threshold, split by connected pieces","CT-derived: bone below the ankle not explained by the fitted shin and calf bones; the foot is one piece, unverified",12835
 foot_bones_right,skeletal,scan_derived,,,"Visible Human female CT (NLM), HU threshold, split by connected pieces","CT-derived: bone below the ankle not explained by the fitted shin and calf bones; the foot is one piece, unverified",10427
-forearm_bones_left,skeletal,scan_derived,,,"Visible Human female CT (NLM), HU threshold, split by connected pieces","CT-derived, auto-labelled by position, unverified",24676
-forearm_bones_right,skeletal,scan_derived,,,"Visible Human female CT (NLM), HU threshold, split by connected pieces","CT-derived, auto-labelled by position, unverified",23740
-hand_bones_left,skeletal,scan_derived,,,"Visible Human female CT (NLM), HU threshold, split by connected pieces","CT-derived, auto-labelled by position, unverified",7364
-hand_bones_right,skeletal,scan_derived,,,"Visible Human female CT (NLM), HU threshold, split by connected pieces","CT-derived, auto-labelled by position, unverified",7150
+forearm_bones_left,skeletal,scan_derived,,,"Visible Human female CT (NLM): bone threshold, guided by the TotalSegmentator humerus label","CT-derived; radius and ulna did not separate on this side, kept as one group; automatic, unverified",24933
+forearm_bones_right,skeletal,scan_derived,,,"Visible Human female CT (NLM): bone threshold, guided by the TotalSegmentator humerus label","CT-derived; radius and ulna did not separate on this side, kept as one group; automatic, unverified",24955
+hand_bones_left,skeletal,scan_derived,,,"Visible Human female CT (NLM): bone threshold, guided by the TotalSegmentator humerus label","CT-derived; wrist and hand bones as one group, fingers partly missing; automatic, unverified",24634
+hand_bones_right,skeletal,scan_derived,,,"Visible Human female CT (NLM): bone threshold, guided by the TotalSegmentator humerus label","CT-derived; wrist and hand bones as one group, fingers partly missing; automatic, unverified",24856
 hra_anterior_cruciate_enthesis_l,skeletal,hra_reviewed,knee,left leg,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference part, moved with its bone when the leg was re-posed onto the CT",78
 hra_anterior_cruciate_enthesis_r,skeletal,hra_reviewed,knee,right leg,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference part, moved with its bone when the leg was re-posed onto the CT",78
 hra_articular_cartilage_of_knee_l,skeletal,hra_reviewed,knee,left leg,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference part, moved with its bone when the leg was re-posed onto the CT",328
@@ -63,71 +63,74 @@ hra_tibia_l,skeletal,hra_reviewed,tibia,left leg,"Human Reference Atlas 3D Refer
 hra_tibia_r,skeletal,hra_reviewed,tibia,right leg,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference bone, rigidly re-posed onto this body's CT (fit: median 1.7 mm)",3490
 hra_trochlear_groove_l,skeletal,hra_reviewed,knee,left leg,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference part, moved with its bone when the leg was re-posed onto the CT",26
 hra_trochlear_groove_r,skeletal,hra_reviewed,knee,right leg,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference part, moved with its bone when the leg was re-posed onto the CT",26
-humerus_left,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",23258
-humerus_right,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",24124
-rib_left_10,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",1500
-rib_left_11,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",2272
-rib_left_12,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",1500
-rib_left_3,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",1698
-rib_left_4,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",2020
-rib_left_5,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",2484
-rib_left_6,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",1687
-rib_left_7,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",2356
-rib_left_8,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",2782
-rib_left_9,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",1500
-rib_pieces_left,skeletal,scan_derived,,,"Visible Human female CT (NLM), HU threshold, split by connected pieces","CT-derived, auto-labelled by position, unverified",17240
-rib_pieces_right,skeletal,scan_derived,,,"Visible Human female CT (NLM), HU threshold, split by connected pieces","CT-derived, auto-labelled by position, unverified",22673
-rib_right_10,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",1500
-rib_right_11,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",3252
-rib_right_12,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",544
-rib_right_3,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",1474
-rib_right_4,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",2440
-rib_right_5,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",2708
-rib_right_6,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",1498
-rib_right_7,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",1982
-rib_right_8,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",1898
-rib_right_9,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",1500
-scapula_left,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",18730
-scapula_right,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",17987
-skeleton_ct_full,skeletal,scan_derived,,,"Visible Human female CT (NLM), HU threshold","CT-derived, unverified",400000
-skull,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",24801
-sternum,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",6358
-upper_rib_pieces_left,skeletal,scan_derived,,,"Visible Human female CT (NLM), HU threshold, split by connected pieces","CT-derived, auto-labelled by position, unverified",17894
-upper_rib_pieces_right,skeletal,scan_derived,,,"Visible Human female CT (NLM), HU threshold, split by connected pieces","CT-derived, auto-labelled by position, unverified",22959
-vertebrae_C1,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",2423
-vertebrae_C2,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",6442
-vertebrae_C3,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",7920
-vertebrae_C4,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",5140
-vertebrae_C5,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",6570
-vertebrae_C6,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",4509
-vertebrae_C7,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",3364
-vertebrae_L1,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",12722
-vertebrae_L2,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",14674
-vertebrae_L3,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",23264
-vertebrae_L4,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",14773
-vertebrae_L5,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",3433
-vertebrae_T1,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",2360
-vertebrae_T10,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",6028
-vertebrae_T11,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",13938
-vertebrae_T12,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",14592
-vertebrae_T2,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",1366
-vertebrae_T3,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",3446
-vertebrae_T4,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",7596
-vertebrae_T5,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",4593
-vertebrae_T6,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",4490
-vertebrae_T7,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",9320
-vertebrae_T8,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",10256
-vertebrae_T9,skeletal,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",5170
-autochthon_left,muscular,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",24968
-autochthon_right,muscular,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",24964
-gluteus_maximus_left,muscular,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",24982
-gluteus_maximus_right,muscular,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",24336
-gluteus_medius_left,muscular,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",15628
-gluteus_medius_right,muscular,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",16100
-gluteus_minimus_left,muscular,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",5748
-gluteus_minimus_right,muscular,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",3992
-iliopsoas_left,muscular,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",15582
-iliopsoas_right,muscular,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",11108
+humerus_left,skeletal,scan_derived,,,"Visible Human female CT (NLM): bone threshold, guided by the TotalSegmentator humerus label","AI-segmented from the CT (largest piece of the label), unverified",19702
+humerus_right,skeletal,scan_derived,,,"Visible Human female CT (NLM): bone threshold, guided by the TotalSegmentator humerus label","AI-segmented from the CT (largest piece of the label), unverified",18378
+rib_left_1,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",3812
+rib_left_10,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",2720
+rib_left_11,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",2432
+rib_left_12,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",2360
+rib_left_2,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",4684
+rib_left_3,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5298
+rib_left_4,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5734
+rib_left_5,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5938
+rib_left_6,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",4920
+rib_left_7,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",4250
+rib_left_8,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",3662
+rib_left_9,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",3802
+rib_right_1,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",4060
+rib_right_10,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",4904
+rib_right_11,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",4144
+rib_right_12,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",2404
+rib_right_2,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",4470
+rib_right_3,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5074
+rib_right_4,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5654
+rib_right_5,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",6038
+rib_right_6,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",6212
+rib_right_7,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",6386
+rib_right_8,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5346
+rib_right_9,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5216
+scapula_left,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",20734
+scapula_right,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",21538
+skeleton_ct_full,skeletal,scan_derived,,,"Visible Human female CT (NLM), HU threshold","CT-derived, unverified",374405
+skull,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",25000
+sternum,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",8978
+vertebrae_C1,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",4886
+vertebrae_C2,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",4548
+vertebrae_C3,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",3458
+vertebrae_C4,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",3618
+vertebrae_C5,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",4114
+vertebrae_C6,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",4086
+vertebrae_C7,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",4734
+vertebrae_L1,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",16478
+vertebrae_L2,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",10762
+vertebrae_L3,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",10986
+vertebrae_L4,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",10686
+vertebrae_L5,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",11070
+vertebrae_T1,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5122
+vertebrae_T10,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",6488
+vertebrae_T11,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",6764
+vertebrae_T12,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",7230
+vertebrae_T2,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5234
+vertebrae_T3,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5282
+vertebrae_T4,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5270
+vertebrae_T5,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5240
+vertebrae_T6,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5328
+vertebrae_T7,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5544
+vertebrae_T8,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5686
+vertebrae_T9,skeletal,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",5812
+autochthon_left,muscular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",25000
+autochthon_right,muscular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",25000
+gluteus_maximus_left,muscular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",25000
+gluteus_maximus_right,muscular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",25000
+gluteus_medius_left,muscular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",23064
+gluteus_medius_right,muscular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",22744
+gluteus_minimus_left,muscular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",10814
+gluteus_minimus_right,muscular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",11522
+iliopsoas_left,muscular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",25000
+iliopsoas_right,muscular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",25000
+adrenal_gland_left,endocrine,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",1684
+adrenal_gland_right,endocrine,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",1712
+thyroid_gland,endocrine,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",1500
 hra_abdominal_ostium_of_uterine_tube,genital,hra_reviewed,uterus,uterus,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",546
 hra_ampulla_of_uterine_tube_l,genital,hra_reviewed,fallopian_tube,left uterine tube,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",11424
 hra_ampulla_of_uterine_tube_r,genital,hra_reviewed,fallopian_tube,right uterine tube,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",10440
@@ -242,9 +245,10 @@ hra_trigone_of_urinary_bladder,urinary,hra_reviewed,urinary_bladder,urinary blad
 hra_ureteral_orifice_l,urinary,hra_reviewed,urinary_bladder,urinary bladder,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",194
 hra_ureteral_orifice_r,urinary,hra_reviewed,urinary_bladder,urinary bladder,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",180
 hra_urinary_bladder_neck_smooth_muscle,urinary,hra_reviewed,urinary_bladder,urinary bladder,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",1790
-colon,digestive,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",23886
-duodenum,digestive,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",2150
-esophagus,digestive,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",5104
+colon,digestive,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",25000
+duodenum,digestive,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",10886
+esophagus,digestive,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",8392
+gallbladder,digestive,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",2480
 hra_bare_area_of_liver,digestive,hra_reviewed,liver,liver,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",5864
 hra_body_of_pancreas,digestive,hra_reviewed,pancreas,pancreas,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",3456
 hra_capsule_of_the_liver,digestive,hra_reviewed,liver,liver,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",12000
@@ -285,7 +289,7 @@ hra_suprarenal_impression_of_liver,digestive,hra_reviewed,liver,liver,"Human Ref
 hra_tail_of_pancreas,digestive,hra_reviewed,pancreas,pancreas,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",2668
 hra_triangular_ligament_of_liver,digestive,hra_reviewed,liver,liver,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",276
 hra_uncinate_process,digestive,hra_reviewed,pancreas,pancreas,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",878
-stomach,digestive,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",16548
+stomach,digestive,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",25000
 hra_arytenoid_cartilage_l,respiratory,hra_reviewed,lung,lungs and airways,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",2400
 hra_arytenoid_cartilage_r,respiratory,hra_reviewed,lung,lungs and airways,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",2384
 hra_bronchial_cartilage,respiratory,hra_reviewed,bronchi,lungs and airways,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",12000
@@ -397,7 +401,7 @@ hra_trabecular_meshwork_l,sense_organs,hra_reviewed,eye,left eye,"Human Referenc
 hra_trabecular_meshwork_r,sense_organs,hra_reviewed,eye,right eye,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",3500
 hra_vitreous_humor_l,sense_organs,hra_reviewed,eye,left eye,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",3500
 hra_vitreous_humor_r,sense_organs,hra_reviewed,eye,right eye,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",3500
-brain,nervous_central,scan_derived,,,Visible Human female CT (NLM) + TotalSegmentator,"AI-segmented, unverified",24960
+brain,nervous_central,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",25000
 hra_c1_segment_of_cervical_spinal_cord,nervous_central,hra_reviewed,spinal_cord,spinal cord,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",9996
 hra_c2_segment_of_cervical_spinal_cord,nervous_central,hra_reviewed,spinal_cord,spinal cord,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",10032
 hra_c3_segment_of_cervical_spinal_cord,nervous_central,hra_reviewed,spinal_cord,spinal cord,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",9996
@@ -427,6 +431,10 @@ hra_third_lumbar_spinal_cord_segment,nervous_central,hra_reviewed,spinal_cord,sp
 hra_third_sacral_spinal_cord_segment,nervous_central,hra_reviewed,spinal_cord,spinal cord,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",9976
 hra_third_thoracic_spinal_cord_segment,nervous_central,hra_reviewed,spinal_cord,spinal cord,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",9882
 hra_twelfth_thoracic_spinal_cord_segment,nervous_central,hra_reviewed,spinal_cord,spinal cord,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",9964
+atrial_appendage_left,cardiovascular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",1528
+brachiocephalic_vein_left,cardiovascular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",2388
+brachiocephalic_vein_right,cardiovascular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",1500
+common_carotid_artery_right,cardiovascular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",1500
 hra_anterior_cardiac_vein,cardiovascular,hra_reviewed,blood_vessels,blood vessels,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",3348
 hra_anterior_segmental_right_hepatic_artery,cardiovascular,hra_reviewed,blood_vessels,blood vessels,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",270
 hra_aortic_arch,cardiovascular,hra_reviewed,aorta,blood vessels,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",6094
@@ -549,3 +557,6 @@ hra_superior_rectal_artery,cardiovascular,hra_reviewed,blood_vessels,blood vesse
 hra_superior_rectal_vein,cardiovascular,hra_reviewed,blood_vessels,blood vessels,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",3592
 hra_superior_vena_cava,cardiovascular,hra_reviewed,superior_vena_cava,blood vessels,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",3978
 hra_tricuspid_valve,cardiovascular,hra_reviewed,heart,heart,"Human Reference Atlas 3D Reference Object Library v1.2 (HuBMAP, CC BY 4.0), built from the Visible Human female","expert-reviewed reference organ, simplified for display",11462
+iliac_artery_left,cardiovascular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",3856
+iliac_artery_right,cardiovascular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",3908
+subclavian_artery_right,cardiovascular,scan_derived,,,"Visible Human female CT (NLM) + TotalSegmentator (open model), run on the correctly oriented scan","AI-segmented from the CT, unverified",2398

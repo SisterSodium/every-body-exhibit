@@ -27,7 +27,7 @@ for s in order:
     L += ['| %s | %s | %s |' % (i, LABEL[st], n if st != 'missing' else '') for i, st, n in rows] + ['']
 L += ['## Where the missing parts could come from', '',
       '- **The colour cryosections of the same donor** (U.S. National Library of Medicine). Muscle, fat, bowel wall and soft pelvic structures are visible there in a way they are not on CT. This is the route for muscles, large-intestine sections, breast tissue, the vagina and the pelvic floor.',
-      '- **Re-segmenting the CT** with other open tools, for bones that are still grouped (radius and ulna, wrist, ankle) and vessels the first pass got wrong (our automatic iliac arteries failed a position check against the reviewed iliac veins and were left out).',
+      '- **Re-segmenting the CT** with other open tools, for bones that are still grouped (radius and ulna, wrist, ankle) and vessels the first pass got wrong (re-running the open model on the correctly oriented CT already recovered the iliac arteries, ribs 1-2 and several glands).',
       '- **Future Human Reference Atlas releases**, which add reviewed organs over time.',
       '- **Anatomists.** Small structures such as nerves, glands and ligaments need a trained eye. This is where a university partner would matter most.', '',
       'Several of the missing lines are female-specific anatomy: the vagina, vulva, clitoris, the ligaments of the uterus, breast tissue and the pelvic floor. No openly licensed, reviewed 3D source for them built from this donor was found. That absence is part of what this exhibit is meant to show.', '']

@@ -133,6 +133,15 @@ uterine_vein:{k:'open',t:OPEN_T+" These veins drain the uterus into the internal
 renal_artery:{k:'known',t:"Fibromuscular dysplasia, a condition where the artery wall grows abnormally and narrows, most often affects these arteries. Around nine in ten people diagnosed with it are female.",q:"It can cause high blood pressure in young adults and is often found years late. What should prompt a scan?"},
 cervix:{k:'known',t:"Cervical cancer is one of the most preventable cancers, through HPV vaccination and screening. Most deaths from it now happen where those are hardest to get.",q:"Self-collected HPV tests are being rolled out. Do they reach people who were not being screened?"}
 });
+// ---- entries for structures added when the CT was re-segmented the right way up
+Object.assign(WHYX,{
+gallbladder:{k:'known',t:"Gallstones are two to three times more common in female bodies, and the risk rises with pregnancy and with estrogen.",q:"Gallbladder attacks are sometimes read as indigestion or anxiety. How long does the right diagnosis take?"},
+subclavian_artery:{k:'known',t:"Thoracic outlet syndrome, where the artery, vein or nerves are squeezed between the collarbone and first rib, is diagnosed several times more often in female patients.",q:"There is no single agreed test for it. What would a reliable one look like?"},
+common_carotid_artery:{k:'known',t:"Operations to clear a narrowed carotid artery were tested in trials where most participants were male, and the benefit measured for female patients was smaller.",q:"Who actually benefits from the operation, and who does better with medicine alone?"},
+brachiocephalic_vein:{k:'open',t:OPEN_T+" Pacemaker wires and long-term lines pass through this vein.",q:"Do wires and lines block this vein more often when it is narrower?"},
+atrial_appendage:{k:'known',t:"Devices that seal off this pouch to prevent strokes are increasingly used. Registry studies report more complications from the procedure in female patients.",q:"Are the devices and delivery tools sized for smaller hearts?"}
+});
+WHYX.thyroid_gland=WHYX.thyroid;WHYX.adrenal_gland=WHYX.adrenal;
 // a rough tally the README and the audit can read
 const WHY_SRC={
 aorta:[["Lo et al., J Vasc Surg 2013","https://pmc.ncbi.nlm.nih.gov/articles/PMC3633660"],["Ulug et al., Lancet 2017","https://pmc.ncbi.nlm.nih.gov/articles/PMC5483509"]],

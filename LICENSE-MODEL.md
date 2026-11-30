@@ -1,6 +1,6 @@
 # Licence for the model and the learning cards
 
-The 3D model (`model/every_body_female_v0.3.glb`, `model/manifest.csv`) and the learning-card text (`kb.js`) are released under
+The 3D model (`model/every_body_female_v0.4.glb`, `model/manifest.csv`) and the learning-card text (`kb.js`) are released under
 **Creative Commons Attribution 4.0 International (CC BY 4.0)**: https://creativecommons.org/licenses/by/4.0/
 
 You may copy, change and share them, including commercially, as long as you give credit.
@@ -16,7 +16,7 @@ You may copy, change and share them, including commercially, as long as you give
 `model/manifest.csv` lists the layer and source of every structure.
 
 - **470 structures, layer `hra_reviewed`:** from the Human Reference Atlas 3D Reference Object Library v1.2, female (Visible Human female), CC BY 4.0. Changes made here: moved into this model's coordinate frame, split into one object per named part, and simplified to fewer triangles for display. Cite as: Browne, K., Schlehlein, H., Herr II, B. W., Quardokus, E., Bueckle, A., Borner, K. (2022). HuBMAP CCF 3D Reference Object Library. https://humanatlas.io/3d-reference-library
-- **80 structures, layer `scan_derived`:** reconstructed by Solara Frequency Foundation from the Visible Human Project female CT data, U.S. National Library of Medicine. Segmented with TotalSegmentator (open-source software, Apache-2.0, `total` task) or taken by CT density threshold and split into connected pieces. NLM asks to be acknowledged and that no endorsement by NLM be implied.
+- **91 structures, layer `scan_derived`:** reconstructed by Solara Frequency Foundation from the Visible Human Project female CT data, U.S. National Library of Medicine. Segmented with TotalSegmentator (open-source software, Apache-2.0, `total` task) or taken by CT density threshold and split into connected pieces. NLM asks to be acknowledged and that no endorsement by NLM be implied.
 - This release contains **no** ICRP Publication 145 geometry and **no** Z-Anatomy or BodyParts3D geometry.
 
 ## Respect
