@@ -44,7 +44,7 @@ button:hover{border-color:#ff8cc0}button.on{background:#ff8cc0;color:#1a0d16;bor
 </div>
 <div id="path"></div>
 <div id="card"><h2 id="cName"></h2><span class="badge" id="cBadge"></span><div class="row" id="cSys"></div>
-<div id="cLearn"><h3>What it is</h3><p id="kWhat"></p><h3>What it does</h3><p id="kDoes"></p><h3>How it fits the whole</h3><p id="kFits"></p><h3>Did you know</h3><p id="kFact"></p><h3>Why it matters for medicine</h3><span class="badge" id="kTag" style="margin:0 0 6px"></span><p id="kWhy"></p><p id="kQ"></p></div>
+<div id="cLearn"><h3>What it is</h3><p id="kWhat"></p><h3>What it does</h3><p id="kDoes"></p><h3>How it fits the whole</h3><p id="kFits"></p><h3>Did you know</h3><p id="kFact"></p><h3>Why it matters for medicine</h3><span class="badge" id="kTag" style="margin:0 0 6px"></span><p id="kWhy"></p><p id="kQ"></p><p id="kSrc" class="small" style="margin-top:6px!important"></p></div>
 <div class="row small" id="cSrc"></div><div class="row small" id="cStat"></div></div>
 <div id="foot">Drag to turn. Wheel to zoom. Shift-drag to move. Click a part to pick it. Visual and teaching model, not medically reviewed.</div>
 <div id="msg">Loading the body...</div>
@@ -138,7 +138,7 @@ gl.bindFramebuffer(gl.FRAMEBUFFER,null);return null}
 function select(name,fly){S.select=name&&byName[name]?name:null;const p=S.select&&byName[S.select];
 if(p){$('card').style.display='block';$('cName').textContent=pretty(p);$('cSys').textContent='System: '+p.system.replace(/_/g,' ')+(p.partOf?'  ·  Part of the '+p.partOf:'');$('cSrc').textContent='Source: '+p.source;$('cStat').textContent='Status: '+p.status;
 const b=$('cBadge'),L={scan_derived:['From the CT scan','scan'],hra_reviewed:['Expert-reviewed model (Human Reference Atlas)','hra'],fitted_reference:['Fitted reference (approximate)','fit']}[p.layer]||['','fit'];b.textContent=L[0];b.className='badge '+L[1];
-const k=(typeof kbFor==='function')?kbFor(p.organ||p.structure):null;$('cLearn').style.display=k?'block':'none';if(k){$('kWhat').textContent=k.what;$('kDoes').textContent=k.does;$('kFits').textContent=k.fits;$('kFact').textContent=k.fact;const w=whyX(p),wt=WHY_TAG[w.k];$('kWhy').textContent=w.t;$('kQ').textContent=w.q?'A question worth studying: '+w.q:'';$('kTag').textContent=wt[0];$('kTag').className='badge '+wt[1]}
+const k=(typeof kbFor==='function')?kbFor(p.organ||p.structure):null;$('cLearn').style.display=k?'block':'none';if(k){$('kWhat').textContent=k.what;$('kDoes').textContent=k.does;$('kFits').textContent=k.fits;$('kFact').textContent=k.fact;const w=whyX(p),wt=WHY_TAG[w.k];$('kWhy').textContent=w.t;$('kQ').textContent=w.q?'A question worth studying: '+w.q:'';$('kTag').textContent=wt[0];$('kTag').className='badge '+wt[1];const ks=$('kSrc');ks.innerHTML='';if(w.src){ks.appendChild(document.createTextNode('Checked against: '));w.src.forEach((x,i)=>{if(i)ks.appendChild(document.createTextNode('  |  '));const l=document.createElement('a');l.href=x[1];l.target='_blank';l.rel='noopener';l.textContent=x[0];l.style.color='#a9d4ff';ks.appendChild(l)})}else{ks.textContent='No source attached to this entry yet.'}}
 $('card').scrollTop=0;
 if(fly&&!p.shell){S.target=p.center.slice();S.dist=Math.max(.35,Math.min(2.7,p.size*2.4))}}else{$('card').style.display='none';if(S.isolate){S.isolate=false}}
 buildList();ui();sendReport()}

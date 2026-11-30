@@ -2,7 +2,7 @@
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const dir = process.argv[2], man = process.argv[3];
 const ctx = {}; vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(dir, 'kb.js'), 'utf8') + '\n' + fs.readFileSync(path.join(dir, 'why.js'), 'utf8') + '\nthis.WHYX=WHYX;this.whyX=whyX;this.kbFor=kbFor;', ctx);
+vm.runInContext(fs.readFileSync(path.join(dir, 'kb.js'), 'utf8') + '\n' + fs.readFileSync(path.join(dir, 'why.js'), 'utf8') + '\nthis.WHYX=WHYX;this.WHY_SRC=WHY_SRC;this.whyX=whyX;this.kbFor=kbFor;', ctx);
 const rows = fs.readFileSync(man, 'utf8').trim().split(/\r?\n/); const head = rows.shift().split(',');
 const ix = n => head.indexOf(n); const counts = { known: 0, open: 0, sys: 0 }, miss = {}, used = new Set(), nokb = [];
 for (const r of rows) { const c = r.match(/("[^"]*"|[^,]*)(,|$)/g).map(x => x.replace(/,$/, '').replace(/^"|"$/g, '')); const p = { structure: c[ix('structure')], organ: c[ix('organ')], system: c[ix('system')] };
@@ -13,3 +13,4 @@ console.log('structures', rows.length, JSON.stringify(counts));
 console.log('entries written', uniq.size, '| used by this model', used.size, '| duplicate texts', texts.length - new Set(texts).size);
 console.log('no entry yet:', JSON.stringify(miss)); console.log('no learning card:', nokb.length);
 const bad = [...uniq].filter(w => /\bwom[ae]n\b/i.test(w.t + w.q)); console.log('uses the word woman/women:', bad.length);
+console.log('entries with a source attached:', Object.keys(ctx.WHY_SRC).length, 'of', uniq.size);

@@ -48,19 +48,25 @@ Both layers are the same person, so they fit together. We checked: where both ex
 | `model/every_body_female_v0.2.glb` | The model: one named, selectable object per structure, metres, Y up, anatomically right-handed |
 | `model/manifest.csv` | Layer, source and status of every structure |
 | `tools/build_exhibit_glb.py` | How the model file is built from per-structure meshes |
+| `GAPS.md`, `tools/gap_audit.py`, `tools/anatomy_checklist.csv` | The gap audit: what is in the model and what is not |
+| `tools/check_why.js` | Coverage report for the research-pathway entries |
 
 ## Licence
 
 - Code: MIT (`LICENSE`).
 - Model and card text: CC BY 4.0 (`LICENSE-MODEL.md`), with the credit lines given there.
 
+## What is missing
+
+`GAPS.md` lists what is in the model and what is not, system by system, against a 153-line checklist: 60 lines are separate objects, 20 are present but merged into a larger object, and 73 are missing. Whole regions are still absent, including most muscles, the nerves, the hormone glands, and much female-specific anatomy (vagina, vulva, clitoris, uterine ligaments, breast tissue, pelvic floor). Re-run it with `python tools/gap_audit.py`.
+
 ## The research pathway
 
 Medicine has studied female bodies less. Until 1993, U.S. federally funded clinical research was not required to include female participants. This exhibit tries to show that gap one structure at a time, without exaggerating it.
 
-- 65 entries so far in `why.js`, covering all 550 structures (parts of one organ share that organ's entry for now).
+- 84 entries so far in `why.js`, covering all 550 structures. The heart's chambers, valves and main arteries have their own entries; parts of most other organs still share that organ's entry.
 - Each entry is tagged. **Documented difference** means published research describes it. **Open question** means we looked and did not find solid research, which may mean the difference is small or that nobody has looked.
-- These are educational notes, not medical advice, and no clinician has reviewed them yet. Most entries do not carry a citation yet. Adding a source to each one is the next job, and corrections are welcome.
+- These are educational notes, not medical advice, and no clinician has reviewed them yet. 18 of the 84 entries have been checked against a published source, and the card links to it. Checking changed three of them (the ACL, lung-cancer and multiple-sclerosis figures were softened to what the studies actually say). The other 66 say "No source attached to this entry yet" on the card. Corrections are welcome.
 - Run `node tools/check_why.js . model/manifest.csv` to see coverage.
 
 ## Help wanted
