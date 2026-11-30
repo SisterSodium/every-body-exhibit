@@ -14,7 +14,7 @@ FILES = {'/': ('index.html', 'text/html; charset=utf-8'), '/index.html': ('index
         '/why.js': ('why.js', 'text/javascript; charset=utf-8'),
          '/film.js': ('film.js', 'text/javascript; charset=utf-8'),
          '/vr.js': ('vr.js', 'text/javascript; charset=utf-8'),
-         '/model.glb': (os.path.join('model', 'every_body_female_v0.2.glb'), 'model/gltf-binary'),
+         '/model.glb': (os.path.join('model', 'every_body_female_v0.3.glb'), 'model/gltf-binary'),
          '/shot.png': (os.path.join('shots', 'latest.png'), 'image/png')}
 lock = threading.Lock()
 state = {'rev': 0, 'cmd': {}}

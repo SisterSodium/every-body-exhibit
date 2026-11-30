@@ -2,7 +2,7 @@
 
 Open, interactive 3D anatomy for the bodies medicine has underrepresented. The first body is female.
 
-Version 0.2, 2026-11-29. Solara Frequency Foundation, St. Louis.
+Version 0.3, 2026-11-30. Solara Frequency Foundation, St. Louis.
 
 ## What this is
 
@@ -11,6 +11,10 @@ Version 0.2, 2026-11-29. Solara Frequency Foundation, St. Louis.
 - A learning card for every structure: what it is, what it does, how it fits the whole, a did-you-know, and why it matters for medicine.
 - A **Research pathway**: every structure carries one question we could not find a settled answer to. Where we found little or no research on how a structure differs in female bodies, the card says so plainly. Those are places a research project could begin.
 - No outside libraries. One HTML file, four small scripts, one model file, and a tiny Python server.
+
+## What changed in 0.3
+
+Version 0.2 had a visible fault: two sets of leg bones. The reviewed thigh, shin, calf and kneecap bones are modelled standing straight, but in the CT this body's legs angle inward and the feet point down, so the reviewed bones did not sit on the CT skeleton. In 0.3 each reviewed leg bone is rigidly fitted (moved and turned, not scaled or bent) onto the same bone in the CT. After fitting, half of each bone's surface lies within 1.0 to 1.7 mm of the CT bone. The 40 reviewed knee and leg parts move with the bone they sit on, and the feet were cut again at the fitted ankle. The right half of the reviewed pelvis is still a few millimetres off the CT and has not been refitted.
 
 ## Run it
 
@@ -45,7 +49,7 @@ Both layers are the same person, so they fit together. We checked: where both ex
 | `server.py` | Local server and command channel (`POST /state`, `GET /report`) |
 | `vr.js` | First, untested WebXR mode |
 | `film.js`, `encode_with_blender.py` | Scripted video capture |
-| `model/every_body_female_v0.2.glb` | The model: one named, selectable object per structure, metres, Y up, anatomically right-handed |
+| `model/every_body_female_v0.3.glb` | The model: one named, selectable object per structure, metres, Y up, anatomically right-handed |
 | `model/manifest.csv` | Layer, source and status of every structure |
 | `tools/build_exhibit_glb.py` | How the model file is built from per-structure meshes |
 | `GAPS.md`, `tools/gap_audit.py`, `tools/anatomy_checklist.csv` | The gap audit: what is in the model and what is not |
